@@ -1,7 +1,14 @@
 import { useState, useEffect } from 'react';
+import type { Project } from '../types/project';
+
+interface SidebarProps {
+    projects: Project[];
+    onSelectProject: (id: string) => void;
+    activeBufferId?: string | null;
+}
 
 // Sidebar
-export default function Sidebar() {
+export default function Sidebar({ projects, onSelectProject, activeBufferId} : SidebarProps) {
     const [isVisible, setIsVisible] = useState(false);
 
     // Global keyboard listener
@@ -23,10 +30,21 @@ export default function Sidebar() {
 
     if (!isVisible) return null;
 
+
+    
     return (
-        
+
         <div id="sidebar" className={isVisible ? 'visible' : ''}>
-            <h1>Sidebar Content</h1>
+            <p className='NeoTreeTitle'>Neo-Tree</p>
+            {projects.map((project) => (
+                
+                <div 
+                    onClick={() => onSelectProject(project.id)} 
+                    key={project.id}
+                    className={`file-item ${project.id === activeBufferId ? 'active' : ''}`}
+                        ><span>{project.title}</span>
+                </div>
+            ))}
         </div>
     )
 }

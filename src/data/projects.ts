@@ -9,7 +9,12 @@ export const projects: Project[] = [
         demoURL: '[]',
         markdownPath: '../../public/docs/battleship'
     },
-    //{
-        // Second project Object
-    //}
+    {
+        id: 'project-0002',
+        title: 'Temp Project',
+        description: 'A temp project',
+        techStack: ['Temp'],
+        demoURL: '[]',
+        markdownPath: ''
+    }
 ];
