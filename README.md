@@ -1,9 +1,9 @@
 # LazyVim-Inspired Portfolio
 
-An interactive, terminal-styled developer portfolio built with React, TypeScript, and Vite. Designed around the **LazyVim / NeoVim** aesthetic, this site functions as an interactive workspace where visitors can explore project code, documentation, and live embedded web apps using either keyboard shortcuts or mouse navigation.
+This is my interactive, terminal-styled developer portfolio built with React, TypeScript, and Vite. Designed around the **LazyVim / NeoVim** aesthetic, this site functions as an interactive workspace where visitors can explore my project code, documentation, and live embedded web apps using either keyboard shortcuts or mouse navigation.
 
 Reference
-![Portfolio Preview](./public/preview.png)
+![Portfolio Reference Image](./public/preview.png)
 
 ---
 
@@ -34,21 +34,3 @@ Reference
 | `<Space> + f` | Open Telescope quick-search command menu |
 | `Tab` / `Shift + Tab` | Cycle forward / backward through open tabs |
 | `Esc` | Close floating modals or exit focused iframe |
-
----
-
-## Local Development Setup
-
-Clone the repository and run the development server locally:
-
-### 1. Clone repo
-git clone https://github.com/your-username/portfolio.git
-cd portfolio
-
-### 2. Install dependencies
-npm install
-
-### 3. Start development server
-npm run dev
-
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the application.
