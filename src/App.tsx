@@ -3,6 +3,7 @@ import Bufferline from './assets/Bufferline.tsx'
 import Sidebar from './assets/Sidebar.tsx'
 import Viewport from './assets/Viewport.tsx'
 import Lualine from './assets/Lualine.tsx'
+import { projects } from './data/projects'
 import { useState } from 'react'
 
 function App() {
@@ -19,7 +20,7 @@ function App() {
     if (activeBufferId === id) {
         const remainingIds = openBufferIds.filter((tabId) => tabId !== id);
       if (remainingIds.length > 0) {
-      setActiveBufferId(remainingIds[remainingIds.length -1]);
+      setActiveBufferId(remainingIds[remainingIds.length - 1]);
       } else {
         setActiveBufferId(null);
       }
@@ -30,10 +31,19 @@ function App() {
     <div id="workspace">
       <div id="mainContent">
         {/* Neo-Tree sidebar */}
-        <Sidebar />
+        <Sidebar 
+          projects = {projects}
+          onSelectProject = {openBuffer}
+          activeBufferId = {activeBufferId}/>
         <div id="workspaceView">
           {/* Bufferline */}
-          <Bufferline />
+          <Bufferline 
+            openBufferIds={openBufferIds}
+            activeBufferId={activeBufferId}
+            projects={projects}
+            onSelectTab={setActiveBufferId}
+            onCloseTab={closeBuffer}
+          />
           {/* Workspace Viewport*/}
           <Viewport />
         </div>
