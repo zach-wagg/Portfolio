@@ -2,7 +2,7 @@
 
 This is my interactive, terminal-styled developer portfolio built with React, TypeScript, and Vite. Designed around the **LazyVim / NeoVim** aesthetic, this site functions as an interactive workspace where visitors can explore my project code, documentation, and live embedded web apps using either keyboard shortcuts or mouse navigation.
 
-Reference
+Port folio Reference Image
 ![Portfolio Reference Image](./public/preview.png)
 
 ---
