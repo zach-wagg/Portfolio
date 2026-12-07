@@ -50,7 +50,7 @@ function App() {
       </div>
       
       {/* Lualine */}
-      <Lualine />
+      <Lualine activeBufferId={activeBufferId} projects={projects}/>
     </div>
   )
 }
