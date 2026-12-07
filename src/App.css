@@ -107,10 +107,31 @@ body {
 }
 
 #lualine {
-  height: 24px;
-  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.75rem;
+  background-color: #16161e;
+  color: var(--color-vim-fg);
+  font-size: 0.8rem;
   border: solid 1px var(--color-vim-border);
   border-radius: 3px;
+  user-select: none;
+}
+
+.lualine-mode {
+  background-color: var(--color-vim-blue);
+  color: #15161e;
+  font-weight: 700;
+  padding: 0 0.75rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.lualine-item {
+  padding: 0 0.5rem;
+  color: var(--color-vim-comment);
 }
 
 .file-item {

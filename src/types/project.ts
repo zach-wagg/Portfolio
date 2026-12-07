@@ -5,4 +5,5 @@ export interface Project {
     techStack: string[];
     demoURL?: string;
     markdownPath?: string;
+    lines?: number;
 }
