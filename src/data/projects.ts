@@ -8,13 +8,5 @@ export const projects: Project[] = [
         techStack: ['Python, JavaScript, HTML, CSS'],
         demoURL: '[]',
         markdownPath: '../../public/docs/battleship'
-    },
-    {
-        id: 'project-0002',
-        title: 'Temp Project',
-        description: 'A temp project',
-        techStack: ['Temp'],
-        demoURL: '[]',
-        markdownPath: ''
     }
 ];
