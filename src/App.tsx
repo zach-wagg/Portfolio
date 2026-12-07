@@ -45,7 +45,7 @@ function App() {
             onCloseTab={closeBuffer}
           />
           {/* Workspace Viewport*/}
-          <Viewport />
+          <Viewport activeBufferId={activeBufferId} projects={projects}/>
         </div>
       </div>
       
