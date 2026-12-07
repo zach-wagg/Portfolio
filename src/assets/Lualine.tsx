@@ -1,4 +1,3 @@
-import { projects } from '../data/projects';
 import type { Project } from '../types/project';
 
 interface LualineProps {
