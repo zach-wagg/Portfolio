@@ -12,6 +12,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
     const activeProject = projects.find((p) => p.id === activeBufferId);
     const [markdownContent, setMarkdownContent] = useState<string>('');
     const [isLoading, setIsLoading] = useState(true);
+    const [isZenMode, setIsZenMode] = useState(false);
     
     useEffect(() => {
         setIsLoading(true);
@@ -31,6 +32,22 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
         loadMarkdown();
     }, [activeProject?.markdownPath]);
  
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            // Check for Ctrl + Z (or Cmd + Shift + Z)
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { //NOTE: Eventually will be changed to <space> to allow for "Which Key" sequences
+                event.preventDefault(); // Prevents default browser actions
+                setIsZenMode((prev) => !prev);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+    
     if (!activeProject) {
         return (
             <div id='viewport'>
@@ -52,11 +69,12 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
         return (
             <div id='viewport'>
                 <div id='splitContainer'>
-                    <div className='leftPane'>
+                    <div className='leftPane' style={{display: isZenMode ? 'block' : 'none'}}>
                         <h1>{activeProject.title}</h1>
                         <Markdown remarkPlugins={[remarkGfm]}>{markdownContent}</Markdown>
                     </div>
-                    <div className='rightPane'>
+                    {/* Still need to add styling for isZenMode in rightPane */}
+                    <div className='rightPane' >
                         {activeProject.demoURL ? (
                             <>
                                 {/* Loading Overlay */}
