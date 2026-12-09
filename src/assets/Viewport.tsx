@@ -11,7 +11,12 @@ interface ViewportProps {
 export default function Viewport({activeBufferId, projects} : ViewportProps) {
     const activeProject = projects.find((p) => p.id === activeBufferId);
     const [markdownContent, setMarkdownContent] = useState<string>('');
+    const [isLoading, setIsLoading] = useState(true);
     
+    useEffect(() => {
+        setIsLoading(true);
+    }, [activeProject?.id]);
+
     useEffect(() => {
         const path = activeProject?.markdownPath;
 
@@ -53,11 +58,23 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
                     </div>
                     <div className='rightPane'>
                         {activeProject.demoURL ? (
-                            <iframe 
-                                src={activeProject.demoURL} 
-                                title={activeProject.title} 
-                                sandbox='allow-scripts allow-same-origin'>
-                            </iframe>
+                            <>
+                                {/* Loading Overlay */}
+                                {isLoading && (
+                                    <div className='loadingOverlay'>
+                                        <p>Loading Project Preview...</p>
+                                    </div>
+                                )}
+                                <iframe 
+                                    src={activeProject.demoURL} 
+                                    title={activeProject.title} 
+                                    sandbox='allow-scripts allow-same-origin'
+                                    onLoad={() => {
+                                        console.log('Iframe finished loading!');
+                                        setIsLoading(false);
+                                    }}
+                                ></iframe>
+                            </>
                         ) : (
                             <div>
                                 <h1>No Live Preview Available</h1>
