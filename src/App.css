@@ -149,7 +149,7 @@ iframe {
   display: flex;
   align-items: center;
   justify-content:center;
-  z-indez: 10;
+  z-index: 10;
   color: var(--color-vim-blue);
   font-family: var(--font-mono);
   pointer-events: none;
