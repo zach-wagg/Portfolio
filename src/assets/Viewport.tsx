@@ -1,4 +1,7 @@
 import type { Project } from '../types/project';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { useEffect, useState } from 'react';
 
 interface ViewportProps {
     activeBufferId: string | null;
@@ -6,29 +9,63 @@ interface ViewportProps {
 }
 
 export default function Viewport({activeBufferId, projects} : ViewportProps) {
-    
     const activeProject = projects.find((p) => p.id === activeBufferId);
+    const [markdownContent, setMarkdownContent] = useState<string>('');
+    
+    useEffect(() => {
+        const path = activeProject?.markdownPath;
 
+        if (!path) return;
+
+        const loadMarkdown = async () => {
+            const res = await fetch(path);
+            const text = await res.text();
+            setMarkdownContent(text);
+        };
+
+        loadMarkdown();
+    }, [activeProject?.markdownPath]);
+ 
     if (!activeProject) {
         return (
             <div id='viewport'>
-                <h1 style={{display: 'flex', justifyContent: 'center', fontSize: 30, fontWeight: 700}}>Welcome!</h1>
+                <h1 >Welcome to my Portfolio!</h1>
                     <p style={{paddingLeft: 20, paddingRight: 20, display: 'flex', justifyContent: 'center'}}>
-                        My name is Zach Waggoner. I am 22 years old, and I am a Senior in college pursuing a bachelor's degree in computer science at Pittsburg State University. This is a portfolio website and project in itself. This is where I will display my current projects and skills. I currently do not have a large portfolio, but have a couple of different projects that are complete as well as a couple that are a work in progress.
+                        My name is Zach Waggoner. I am 22 years old, and I am a Senior in college pursuing a bachelor's degree in computer science at Pittsburg State University. This website is a project in itself designed to highlight my evolving skillset. It is inspired by the Neo-Vim IDE, LazyVim. While my collection is growing, this space features a mix of finished builds and ongoing projects that are still work-in-progress. Below you will find instruciton on how to navigate my site.
                     </p>
                     <br></br>
-                <h1 style={{display: 'flex', justifyContent: 'center', fontSize: 30, fontWeight: 700}}>Quick Navigation</h1>
+                <h1 >Quick Navigation</h1>
                     <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Ctrl + E ] or [ Cmd + Shift + E]: Toggle Neo-Tree Sidebar</p>
-                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Click ] - <span style={{fontWeight: 1000}}>> File in Sidebar</span>: Open Project Buffer Tab</p>
-                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Click ] - <span style={{fontWeight: 1000}}>> Buffer Tab</span>: Switch active project view.</p>
-                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ ✕ ] - <span style={{fontWeight: 1000}}>> Close Tab</span>: Close buffer tab.</p>
-                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Space ] - <span style={{fontWeight: 1000}}>> '/' Keybindings</span>: Open Telescope Modal / Which-Key HUD (Coming Soon!).</p>
+                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Click ] <span style={{fontWeight: 1000}}>{'->'} File in Sidebar</span>: Open Project Buffer Tab</p>
+                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Click ] <span style={{fontWeight: 1000}}>{'->'} Buffer Tab</span>: Switch active project view.</p>
+                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ ✕ ] <span style={{fontWeight: 1000}}>{'->'} Close Tab</span>: Close buffer tab.</p>
+                    <p style={{paddingLeft: 20, display: 'flex', justifyContent: 'center'}}>[ Space ] <span style={{fontWeight: 1000}}>{'->'} '/' Keybindings</span>: Open Telescope Modal / Which-Key HUD (Coming Soon!).</p>
             </div>
         )
     } else {
+
         return (
             <div id='viewport'>
-                
+                <div id='splitContainer'>
+                    <div className='leftPane'>
+                        <h1>{activeProject.title}</h1>
+                        <Markdown remarkPlugins={[remarkGfm]}>{markdownContent}</Markdown>
+                    </div>
+                    <div className='rightPane'>
+                        {activeProject.demoURL ? (
+                            <iframe 
+                                src={activeProject.demoURL} 
+                                title={activeProject.title} 
+                                sandbox='allow-scripts allow-same-origin'>
+                            </iframe>
+                        ) : (
+                            <div>
+                                <h1>No Live Preview Available</h1>
+                                <p>This project does not currently have an active live demo URL linked.</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
         )
       }

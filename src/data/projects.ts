@@ -6,7 +6,7 @@ export const projects: Project[] = [
         title: 'Battleship Project',
         description: 'A web application that allows you to play Battleship with a trained AI.',
         techStack: ['Python, JavaScript, HTML, CSS'],
-        demoURL: '[]',
-        markdownPath: '../../public/docs/battleship'
+        demoURL: '',
+        markdownPath: 'docs/battleship.md'
     }
 ];
