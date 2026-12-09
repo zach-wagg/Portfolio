@@ -152,6 +152,7 @@ iframe {
   z-indez: 10;
   color: var(--color-vim-blue);
   font-family: var(--font-mono);
+  pointer-events: none;
 }
 
 #lualine {
