@@ -1,6 +1,7 @@
 import type { Project } from '../types/project';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkBreaks from 'remark-breaks';
 import { useEffect, useState } from 'react';
 
 interface ViewportProps {
@@ -12,7 +13,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
     const activeProject = projects.find((p) => p.id === activeBufferId);
     const [markdownContent, setMarkdownContent] = useState<string>('');
     const [isLoading, setIsLoading] = useState(true);
-    const [isZenMode, setIsZenMode] = useState(false);
+    const [isZenMode, setIsZenMode] = useState(true);
     
     useEffect(() => {
         setIsLoading(true);
@@ -71,7 +72,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
                 <div id='splitContainer'>
                     <div className='leftPane' style={{display: isZenMode ? 'block' : 'none'}}>
                         <h1>{activeProject.title}</h1>
-                        <Markdown remarkPlugins={[remarkGfm]}>{markdownContent}</Markdown>
+                        <Markdown remarkPlugins={[remarkGfm, remarkBreaks]}>{markdownContent}</Markdown>
                     </div>
                     {/* Still need to add styling for isZenMode in rightPane */}
                     <div className='rightPane' >

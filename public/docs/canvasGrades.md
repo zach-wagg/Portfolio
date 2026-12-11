@@ -1,9 +1,9 @@
 # Introduction 
 
 This is a project that I worked on during my internship with my University's Development Team. I was tasked with researching the technology to allow them to create an LTI application for their Canvas learning management system. I had to research and work with team members to provide a proof of concept for providing a back infrastructure and front-end display for an authenticated context sensitive (instructor and course) user interface. Here is some of the documentation for the project below.
-
+\
 CanvasGradeBridge is a full-stack integration application connecting Canvas LMS with grade synchronization services. It features a React frontend, a Node.js/TypeScript backend bundled with `esbuild`, and a persistent SQLite database managed by Sequelize.
-
+\
 ## Project Structure
 
 This project uses a unified root structure where dependencies and scripts are managed at the root level:
