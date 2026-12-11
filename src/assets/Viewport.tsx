@@ -13,7 +13,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
     const activeProject = projects.find((p) => p.id === activeBufferId);
     const [markdownContent, setMarkdownContent] = useState<string>('');
     const [isLoading, setIsLoading] = useState(true);
-    const [isZenMode, setIsZenMode] = useState(true);
+    const [isZenMode, setIsZenMode] = useState(true); // Seems to be backwards, will need to check my Left and Right panes to see why they are backwards.
     
     useEffect(() => {
         setIsLoading(true);
