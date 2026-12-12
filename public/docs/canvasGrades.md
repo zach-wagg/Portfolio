@@ -48,27 +48,27 @@ CanvasGradeBridge/
     * **[Azure DevOps Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/)** - CI/CD automation platform.
     * **[Azure App Service (Linux)](https://learn.microsoft.com/en-us/azure/app-service/)** - Managed Linux host for Node.js apps.
 
-# Getting Started Locally
+## Getting Started Locally
 
-## Prerequisites
+### Prerequisites
 
 * Node.js v24.x
 * npm: v9.x or higher
 
-## Installation
+### Installation
 
 1. `npm install`
 2. Create a `.env` in the root directory. **Need to verify what is needed in final `.env`**
 3. To run development mode: `npm run dev`
 
-# Building for Production
+## Building for Production
 
 1. `npm run build`
     * Backend Output: `backend/dist/server.js` (bundled via `esbuild` with `--external:sqlite3`).
     * Frontend Output: `frontend/dist/` (bundled via Vite).
 2. To test production build locally: `npm start`
 
-# Database Management
+## Database Management
 
 This application uses SQLite(`sqlite3`) as its database engine.
 
@@ -83,7 +83,7 @@ const dbStoragePath = process.env.HOME
 * Local Development: Saves to `./database.sqlite` in the project directory.
 * Azure App Service: Resolves `process.env.HOME` to `/home`, saving the database to `/home/database.sqlite`.
 
-# CI/CD & Deployment
+## CI/CD & Deployment
 
 The application is deployed to Azure App Service via Azure DevOps using `azure-pipelines.yml`
 
@@ -96,7 +96,7 @@ To ensure deployment artifacts remain lightweight without bundling full dev depe
 2. `esbuild` builds `backend/dist/server.js` while marking `sqlite3` as external (`--external:sqlite3`).
 3. The pipeline runs a smart copy step using `npm ls sqlite3` to isolate `sqlite3` and its runtime dependencies into `$(Build.ArtifactStagingDirectory)/node_modules/` before publishing the build artifact.
 
-# Maintenance
+## Maintenance
 
 * **Backend Packages:** Run `npm install <package>` at the root level.
 * **Frontend Packages:** Run `npm install <package> -w frontend` from the root (or `cd frontend && npm install <package>`) so the package is correctly saved into `frontend/package.json`.
