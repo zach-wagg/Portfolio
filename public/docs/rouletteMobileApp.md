@@ -56,5 +56,5 @@ mobile_application_project/
 5. Wait for the wheel animation to finish and review the result.
 6. If the balance reaches zero, press **Reset Game** to start again with $1,000.
 
-# View the Repository here!
-https://github.com/zach-wagg/RouletteMobileApp
+## View the Repository here!
+*[https://github.com/zach-wagg/RouletteMobileApp]*

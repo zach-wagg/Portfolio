@@ -70,7 +70,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
         return (
             <div id='viewport'>
                 <div id='splitContainer'>
-                    <div className='leftPane' style={{display: isZenMode ? 'block' : 'none'}}>
+                    <div className='leftPane' prose prose-invert max-w-none p-4 style={{display: isZenMode ? 'block' : 'none'}}>
                         <h1>{activeProject.title}</h1>
                         <Markdown remarkPlugins={[remarkGfm, remarkBreaks]}>{markdownContent}</Markdown>
                     </div>
