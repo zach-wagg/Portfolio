@@ -1,4 +1,3 @@
-# Roulette Mobile App
 A neon-themed roulette game built with Flutter. The app provides a focused, landscape-only casino experience with animated wheel spins, direct number betting, common outside bets, preset bet amounts, and balance tracking.
 ## Features
 - **Complete betting interface**
