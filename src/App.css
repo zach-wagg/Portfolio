@@ -22,23 +22,61 @@
   --color-vim-yellow: #e0af68;
 }
 
-:root {
+@layer base {
+  :root {
   font-family: var(--font-mono);
   background-color: var(--color-vim-bg);
   color: var(--color-vim-fg);
   color-scheme:dark;
-}
+  }
 
-body {
+  body {
   margin: 0;
   overflow: hidden; /* Prevent window scroll */
-}
+  }
 
-h1 {
+  h1 {
   display: flex; 
   justify-content: center;
   font-size: 30;
   font-weight: 700;
+  }
+}
+
+@layer components {
+  .leftPane {
+    flex: 1;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-vim-border);
+
+    /* Map Tailwind Typography variables to Tokyo Night */
+    --tw-prose-invert-body: var(--color-vim-fg);
+    --tw-prose-invert-headings: var(--color-vim-blue);
+    --tw-prose-invert-lead: var(--color-vim-fg);
+    --tw-prose-invert-links: var(--color-vim-cyan);
+    --tw-prose-invert-bold: var(--color-vim-orange);
+    --tw-prose-invert-counters: var(--color-vim-purple);
+    --tw-prose-invert-bullets: var(--color-vim-purple);
+    --tw-prose-invert-hr: var(--color-vim-border);
+    --tw-prose-invert-quotes: var(--color-vim-comment);
+    --tw-prose-invert-quote-borders: var(--color-vim-purple);
+    --tw-prose-invert-code: var(--color-vim-green);
+    --tw-prose-invert-pre-code: var(--color-vim-fg);
+    --tw-prose-invert-pre-bg: var(--color-vim-dark);
+    --tw-prose-invert-th-borders: var(--color-vim-border);
+    --tw-prose-invert-td-borders: var(--color-vim-border);
+  }
+  .prose code::before,
+  .prose code::after {
+    content: none;
+  }
+
+  .prose :not(pre) > code {
+    background-color: var(--color-vim-panel);
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-vim-border);
+  }
 }
 
 #mainContent {
