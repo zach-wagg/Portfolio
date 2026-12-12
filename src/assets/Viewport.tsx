@@ -13,8 +13,16 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
     const activeProject = projects.find((p) => p.id === activeBufferId);
     const [markdownContent, setMarkdownContent] = useState<string>('');
     const [isLoading, setIsLoading] = useState(true);
-    const [isZenMode, setIsZenMode] = useState(true); // Seems to be backwards, will need to check my Left and Right panes to see why they are backwards.
-    
+    const [isZenMode, setIsZenMode] = useState(false); // Seems to be backwards, will need to check my Left and Right panes to see why they are backwards.
+    const [showNoDemoDialog, setShowNoDemoDialog] = useState(true);
+
+    const hasDemo = Boolean(activeProject?.demoURL);
+
+    // Reset dialog state back to true when switching active project tabs
+    useEffect(() => {
+    setShowNoDemoDialog(true);
+  }, [activeProject?.id]);
+
     useEffect(() => {
         setIsLoading(true);
     }, [activeProject?.id]);
@@ -69,13 +77,40 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
 
         return (
             <div id='viewport'>
+              {!hasDemo && showNoDemoDialog && (
+                <div className="noDemoDialog">
+                  <div classname="noDemoDialogHeader">
+                    <span className="noDemoDialogTitle">
+                      No Live Preview
+                    </span>
+                    <button
+                      onClick={() => setShowNoDemoDialog(false)}
+                      className="noDemoDialogCloseBtn"
+                      title="Close dialog"
+                    >
+                      [ ✕ ]
+                    </button>
+                  </div>
+                  <p className="noDemoDialogText">
+                    This project does not have an active live preview URL linked. Documentation has expanded to full-width reading view.
+                  </p>
+                  <div className="noDemoDialogFooter">
+                    <button
+                      onClick={() => setShowNoDemoDialog(false)}
+                      className="noDemoDialogDismissBtn"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+              )}
                 <div id='splitContainer'>
-                    <div className='leftPane prose prose-invert max-w-none p-4' style={{display: isZenMode ? 'block' : 'none'}}>
+                    <div className='leftPane prose prose-invert max-w-none p-4' style={{display: isZenMode ? 'none' : 'block'}}>
                         <h1>{activeProject.title}</h1>
                         <Markdown remarkPlugins={[remarkGfm, remarkBreaks]}>{markdownContent}</Markdown>
                     </div>
                     {/* Still need to add styling for isZenMode in rightPane */}
-                    <div className='rightPane' >
+                    <div className='rightPane' style={{display: hasDemo ? 'block' : 'none'}}>
                         {activeProject.demoURL ? (
                             <>
                                 {/* Loading Overlay */}
