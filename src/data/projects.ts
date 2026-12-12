@@ -16,5 +16,14 @@ export const projects: Project[] = [
         techStack: ['NodeJS, TypeScript, React, Vite, Express, Ltijs SQLite, Sequelize, esbuild, Azure DevOps, Azure App Service'],
         demoURL: '',
         markdownPath: 'docs/canvasGrades.md'
+    },
+    {
+        id: 'project-0003',
+        title: 'Roulette Mobile App',
+        description: 'A neon-themed roulette game built with Flutter. The app provides a focused, landscape-only casino experience with animated wheel spins, direct number betting, common outside bets, preset bet amounts, and balance tracking.',
+        techStack: ['Flutter, Dart'],
+        demoURL: '',
+        markdownPath: 'docs/rouletteMobileApp.md'
+    
     }
 ];
