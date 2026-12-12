@@ -79,7 +79,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
             <div id='viewport'>
               {!hasDemo && showNoDemoDialog && (
                 <div className="noDemoDialog">
-                  <div classname="noDemoDialogHeader">
+                  <div className="noDemoDialogHeader">
                     <span className="noDemoDialogTitle">
                       No Live Preview
                     </span>

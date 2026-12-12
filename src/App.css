@@ -194,7 +194,7 @@
   align-items: center;
   justify-content:space-between;
   margin-bottom: 0.5rem;
-  padding-bottom: 0.25rem; 
+  padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--color-vim-border);
 }
 
@@ -209,7 +209,7 @@
   cursor: pointer;
   padding: 0 0.25rem;
   color: var(--color-vim-comment);
-  transition color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .noDemoDialogCloseBtn:hover {
@@ -231,7 +231,7 @@
   border: none;
   cursor: pointer;
   padding: 0.25rem 0.75rem;
-  border-raidus: 0.25rem;
+  border-radius: 0.25rem;
   font-size: 0.75rem;
   background-color: var(--color-vim-bg);
   color: var(--color-vim-cyan);
