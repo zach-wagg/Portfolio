@@ -24,6 +24,13 @@ export const projects: Project[] = [
         techStack: ['Flutter, Dart'],
         demoURL: '',
         markdownPath: 'docs/rouletteMobileApp.md'
-    
+    },
+    {
+        id: 'project-0004',
+        title: 'Steam Library and Achievement Tracker',
+        description: 'A .NET console application that syncs your Steam library and achievement data to a local SQLite database, then prints a few personal library statistics.',
+        techStack: ['C#, .NET 10, SQLite, Dapper, Steam Web API (REST, JSON), Harlequin, SQLite CLI'],
+        demoURL: '',
+        markdownPath: 'docs/steamLibraryAndAchievementTracker.md'
     }
 ];
