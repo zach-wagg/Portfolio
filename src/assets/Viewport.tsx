@@ -62,7 +62,7 @@ export default function Viewport({activeBufferId, projects} : ViewportProps) {
             <div id='viewport'>
                 <h1 >Welcome to my Portfolio!</h1>
                     <p style={{paddingLeft: 20, paddingRight: 20, display: 'flex', justifyContent: 'center'}}>
-                        My name is Zach Waggoner. I am 22 years old, and I am a Senior in college pursuing a bachelor's degree in computer science at Pittsburg State University. This website is a project in itself designed to highlight my evolving skillset. It is inspired by the Neo-Vim IDE, LazyVim. While my collection is growing, this space features a mix of finished builds and ongoing projects that are still work-in-progress. Below you will find instruciton on how to navigate my site.
+                        My name is Zach Waggoner. I am 22 years old, and I am a recent graduate with a bachelor's degree in computer science at Pittsburg State University. This website is a project in itself designed to highlight my evolving skillset. It is inspired by the Neo-Vim IDE, LazyVim. While my collection is growing, this space features a mix of finished builds and ongoing projects that are still work-in-progress. Below you will find instruciton on how to navigate my site.
                     </p>
                     <br></br>
                 <h1 >Quick Navigation</h1>
